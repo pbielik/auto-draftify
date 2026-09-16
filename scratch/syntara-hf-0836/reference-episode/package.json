@@ -1,0 +1,17 @@
+{
+  "name": "syntara-hf002-reference-episode",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x",
+    "npm": ">=10.9.0 <11"
+  },
+  "packageManager": "npm@10.9.9",
+  "devDependencies": {
+    "hyperframes": "0.8.36"
+  },
+  "scripts": {
+    "check": "npm exec --offline -- hyperframes check",
+    "render": "npm exec --offline -- hyperframes render"
+  }
+}
