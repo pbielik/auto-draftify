@@ -1,0 +1,135 @@
+name: HyperFrames v0.8.41 upstream qualification
+
+on:
+  push:
+    branches:
+      - scratch/hf-0841-upstream-qualification-20260916
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact public HyperFrames candidate
+        uses: actions/checkout@v4
+        with:
+          repository: heygen-com/hyperframes
+          ref: v0.8.41
+          path: hyperframes
+          fetch-depth: 0
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Verify exact candidate identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd hyperframes
+          test "$(git rev-parse HEAD)" = "edf6e4b373528501f4f80284d3ce2d0e1e09fbe4"
+          test "$(node -p "require('./packages/cli/package.json').version")" = "0.8.41"
+          git describe --tags --exact-match | grep -Fx 'v0.8.41'
+          node --version
+          bun --version
+
+      - name: Install exact upstream workspace dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd hyperframes
+          bun install --frozen-lockfile
+
+      - name: Execute cumulative qualification regressions
+        id: regressions
+        shell: bash
+        run: |
+          set +e
+          cd hyperframes
+          mkdir -p ../evidence
+
+          run_group() {
+            local name="$1"
+            shift
+            echo "=== ${name} ==="
+            "$@" 2>&1 | tee "../evidence/${name}.log"
+            local rc=${PIPESTATUS[0]}
+            echo "${rc}" > "../evidence/${name}.exit"
+            return 0
+          }
+
+          run_group studio bun test \
+            packages/studio-server/src/helpers/fileVersion.test.ts \
+            packages/studio-server/src/helpers/mediaCodecMap.test.ts \
+            packages/core/src/runtime/pausedTransportInvariant.test.ts \
+            packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx \
+            packages/studio/src/hooks/externalFileChangeOwnership.test.ts \
+            packages/cli/src/whisper/normalize.test.ts \
+            packages/core/src/runtime/webAudioRoute.test.ts \
+            packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts \
+            packages/studio/src/player/lib/thumbnailPolicy.test.ts \
+            packages/studio-server/src/routes/files.test.ts
+
+          run_group render bun test \
+            packages/core/src/runtime/init.test.ts \
+            packages/engine/src/services/screenshotService.test.ts \
+            packages/producer/src/services/render/capturePlan.test.ts \
+            packages/producer/src/services/render/audioPadTrim.test.ts \
+            packages/engine/src/services/videoFrameExtractor.test.ts \
+            packages/engine/src/services/extractionCache.test.ts \
+            packages/engine/src/services/captureFailure.test.ts \
+            packages/producer/src/services/renderOrchestrator.test.ts
+
+          run_group bgm node --test skills/faceless-explainer/scripts/assemble-index.test.mjs
+
+          studio_rc=$(cat ../evidence/studio.exit)
+          render_rc=$(cat ../evidence/render.exit)
+          bgm_rc=$(cat ../evidence/bgm.exit)
+          commit=$(git rev-parse HEAD)
+          node_version=$(node --version)
+          bun_version=$(bun --version)
+          ffmpeg_version=$(ffmpeg -version 2>/dev/null | head -1 || true)
+
+          node - "$commit" "$node_version" "$bun_version" "$studio_rc" "$render_rc" "$bgm_rc" "$ffmpeg_version" <<'NODE'
+          const fs = require('node:fs');
+          const [commit, nodeVersion, bunVersion, studioRc, renderRc, bgmRc, ffmpegVersion] = process.argv.slice(2);
+          const evidence = {
+            schema_version: '1.0',
+            kind: 'syntara_hyperframes_public_upstream_qualification_evidence',
+            hyperframes_version: '0.8.41',
+            hyperframes_tag: 'v0.8.41',
+            hyperframes_commit: commit,
+            runner_os: process.platform,
+            node_version: nodeVersion,
+            bun_version: bunVersion,
+            ffmpeg_version: ffmpegVersion || null,
+            groups: {
+              studio: {exit_code: Number(studioRc), result: Number(studioRc) === 0 ? 'PASS' : 'FAIL'},
+              render: {exit_code: Number(renderRc), result: Number(renderRc) === 0 ? 'PASS' : 'FAIL'},
+              bgm: {exit_code: Number(bgmRc), result: Number(bgmRc) === 0 ? 'PASS' : 'FAIL'}
+            }
+          };
+          evidence.result = Object.values(evidence.groups).every(x => x.result === 'PASS') ? 'PASS' : 'FAIL';
+          fs.writeFileSync('../evidence/evidence.json', JSON.stringify(evidence, null, 2) + '\n');
+          console.log(JSON.stringify(evidence, null, 2));
+          NODE
+
+          if [ "$studio_rc" -ne 0 ] || [ "$render_rc" -ne 0 ] || [ "$bgm_rc" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Upload qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hf-0841-upstream-qualification
+          path: evidence/
+          if-no-files-found: error
