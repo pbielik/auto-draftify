@@ -1,0 +1,20 @@
+{
+  "name": "reference",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x",
+    "npm": ">=10.9.0 <11"
+  },
+  "packageManager": "npm@10.9.9",
+  "devDependencies": {
+    "@hyperframes/sdk": "0.8.36",
+    "hyperframes": "0.8.36"
+  },
+  "scripts": {
+    "dev": "npm exec --offline -- hyperframes preview",
+    "check": "npm exec --offline -- hyperframes check",
+    "render": "npm exec --offline -- hyperframes render",
+    "publish": "npm exec --offline -- hyperframes publish"
+  }
+}
