@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "npm_version": "10.9.9",
+  "reference": {
+    "added": {},
+    "removed": {},
+    "changed": {
+      "": {
+        "before": {
+          "name": "reference",
+          "devDependencies": {
+            "@hyperframes/sdk": "0.8.34",
+            "hyperframes": "0.8.34"
+          },
+          "engines": {
+            "node": "22.x",
+            "npm": ">=10.9.0 <11"
+          }
+        },
+        "after": {
+          "name": "reference",
+          "devDependencies": {
+            "@hyperframes/sdk": "0.8.41",
+            "hyperframes": "0.8.41"
+          },
+          "engines": {
+            "node": "22.x",
+            "npm": ">=10.9.0 <11"
+          }
+        }
+      },
+      "node_modules/@hyperframes/core": {
+        "before": {
+          "version": "0.8.34",
+          "resolved": "https://registry.npmjs.org/@hyperframes/core/-/core-0.8.34.tgz",
+          "integrity": "sha512-q1H4VnQLfKwveK7HYNCE1wWlqAj8DXyXndEpFpuZkiuYQiNtVvNH7NVfq271czqjbqW8E2s+9QWQc57C6l78cg==",
+          "dev": true,
+          "dependencies": {
+            "@chenglou/pretext": "^0.0.5",
+            "@hyperframes/lint": "0.8.34",
+            "@hyperframes/parsers": "0.8.34",
+            "@hyperframes/studio-server": "0.8.34",
+            "bpm-detective": "^2.0.5",
+            "linkedom": "^0.18.12",
+            "postcss": "^8.5.8"
+          },
+          "optionalDependencies": {
+            "esbuild": "^0.25.12"
+          }
+        },
+        "after": {
+          "version": "0.8.41",
+          "resolved": "https://registry.npmjs.org/@hyperframes/core/-/core-0.8.41.tgz",
+          "integrity": "sha512-8NNAvOOXDrY4eiRDZGy1QjbOQsp77d7gSXeR0eqkrfB7Tcm7YX67DbsBRE1swQcfCxkI99F1Xdg8tcP++D8AzA==",
+          "dev": true,
+          "dependencies": {
+            "@chenglou/pretext": "^0.0.5",
+            "@hyperframes/lint": "0.8.41",
+            "@hyperframes/parsers": "0.8.41",
+            "@hyperframes/studio-server": "0.8.41",
+            "bpm-detective": "^2.0.5",
+            "linkedom": "^0.18.12",
+            "postcss": "^8.5.8"
+          },
+          "optionalDependencies": {
+            "esbuild": "^0.25.12"
+          }
+        }
+      },
+      "node_modules/@hyperframes/lint": {
+        "before": {
+          "version": "0.8.34",
+          "resolved": "https://registry.npmjs.org/@hyperframes/lint/-/lint-0.8.34.tgz",
+          "integrity": "sha512-oiJyAbXpZebpAEONwAj6I0QrToHCvEsaNK8Skc7tMs0Ij/yiGB0IWjtPZNIfWuIIqTDVMoAcgiOpyZuOqizJsA==",
+          "dev": true,
+          "dependencies": {
+            "@hyperframes/parsers": "0.8.34",
+            "htmlparser2": "^10.1.0",
+            "linkedom": "^0.18.12",
+            "postcss": "^8.5.8",
+            "postcss-selector-parser": "^7.1.4"
+          }
+        },
+        "after": {
+          "version": "0.8.41",
+          "resolved": "https://registry.npmjs.org/@hyperframes/lint/-/lint-0.8.41.tgz",
+          "integrity": "sha512-SUHpRSHHpPyaEIKBI+ahLLg+YpJl2gRZw/SisnuzMqfALYEPHXAMYvT86LcoI+2gbxEc4OiHtCVoYNkVnxz3Sg==",
+          "dev": true,
+          "dependencies": {
+            "@hyperframes/parsers": "0.8.41",
+            "htmlparser2": "^10.1.0",
+            "linkedom": "^0.18.12",
+            "postcss": "^8.5.8",
+            "postcss-selector-parser": "^7.1.4"
+          }
+        }
+      },
+      "node_modules/@hyperframes/parsers": {
+        "before": {
+          "version": "0.8.34",
+          "resolved": "https://registry.npmjs.org/@hyperframes/parsers/-/parsers-0.8.34.tgz",
+          "integrity": "sha512-9rc4Lm4OXYkmerbCBAZU5k+Ey1c5OiytKogvvvZB82NA5gFuHPgzHojrBz0zfmg0wlm23asd1MUbM0OiKEYhew==",
+          "dev": true,
+          "dependencies": {
+            "@babel/parser": "^7.27.0",
+            "acorn": "^8.17.0",
+            "acorn-walk": "^8.3.5",
+            "linkedom": "^0.18.12",
+            "magic-string": "^0.30.21",
+            "recast": "^0.23.11"
+          }
+        },
+        "after": {
+          "version": "0.8.41",
+          "resolved": "https://registry.npmjs.org/@hyperframes/parsers/-/parsers-0.8.41.tgz",
+          "integrity": "sha512-ou03/imDw3SHBWDzTuvYbTVM3GmRHAgkClE+577yM6F5XCMd7yPf9k0LT4oIdV6yYzBmakrUnHxBC8TlAo+5gQ==",
+          "dev": true,
+          "dependencies": {
+            "@babel/parser": "^7.27.0",
+            "acorn": "^8.17.0",
+            "acorn-walk": "^8.3.5",
+            "linkedom": "^0.18.12",
+            "magic-string": "^0.30.21",
+            "recast": "^0.23.11"
+          }
+        }
+      },
+      "node_modules/@hyperframes/sdk": {
+        "before": {
+          "version": "0.8.34",
+          "resolved": "https://registry.npmjs.org/@hyperframes/sdk/-/sdk-0.8.34.tgz",
+          "integrity": "sha512-z9xKsqZ4Pq1I7zKxJia5viqisRbkPQPDvR/jOQtHnRh++QYm+yyJexjEoaQsGUFwIFHtD17zUIlmk1J7nS1+WQ==",
+          "dev": true,
+          "dependencies": {
+            "@hyperframes/core": "0.8.34",
+            "@hyperframes/parsers": "0.8.34",
+            "linkedom": "^0.18.12"
+          }
+        },
+        "after": {
+          "version": "0.8.41",
+          "resolved": "https://registry.npmjs.org/@hyperframes/sdk/-/sdk-0.8.41.tgz",
+          "integrity": "sha512-5kMPhIB4uqlpwlrJIE34yp2CgtKY81XKAToNltEYoeqfXvxn9CEkmWLptkutiP4jcv9M7SLTZHkueyyUNfmmLg==",
+          "dev": true,
+          "dependencies": {
+            "@hyperframes/core": "0.8.41",
+            "@hyperframes/parsers": "0.8.41",
+            "linkedom": "^0.18.12"
+          }
+        }
+      },
+      "node_modules/@hyperframes/studio-server": {
+        "before": {
+          "version": "0.8.34",
+          "resolved": "https://registry.npmjs.org/@hyperframes/studio-server/-/studio-server-0.8.34.tgz",
+          "integrity": "sha512-eH4LvAx8WXXnQ3J4vEg5pij48dp/zZETFk645yu89TFd7Nqkh8UwYU0x2iixwfjI7gvMRZ0CTrSPsQI1f4vzZg==",
+          "dev": true,
+          "dependencies": {
+            "@hyperframes/core": "0.8.34",
+            "@hyperframes/parsers": "0.8.34",
+            "hono": "^4.0.0",
+            "linkedom": "^0.18.12",
+            "postcss": "^8.5.8",
+            "postcss-selector-parser": "^7.1.2"
+          }
+        },
+        "after": {
+          "version": "0.8.41",
+          "resolved": "https://registry.npmjs.org/@hyperframes/studio-server/-/studio-server-0.8.41.tgz",
+          "integrity": "sha512-IgAtxUL4B77D/pKiUcLMbrZeMZONedCtkKxTJxtpgnt5HCqXibMX4WhlvWsWECCcQlIHQ4ZRwIO2tpmGnz145g==",
+          "dev": true,
+          "dependencies": {
+            "@hyperframes/core": "0.8.41",
+            "@hyperframes/parsers": "0.8.41",
+            "hono": "^4.0.0",
+            "linkedom": "^0.18.12",
+            "postcss": "^8.5.8",
+            "postcss-selector-parser": "^7.1.2"
+          }
+        }
+      },
+      "node_modules/hyperframes": {
+        "before": {
+          "version": "0.8.34",
+          "resolved": "https://registry.npmjs.org/hyperframes/-/hyperframes-0.8.34.tgz",
+          "integrity": "sha512-oNXVaThG1KWYOZAlIPT0q4OBG/xcaQB9QDXI1qtrqfu++bpOnSDWUMiTvIPWdXy0TqTvACcOMICWUXG/qHhQ6Q==",
+          "dev": true,
+          "license": "Apache-2.0",
+          "dependencies": {
+            "@hono/node-server": "^2.0.5",
+            "@puppeteer/browsers": "^3.2.1",
+            "adm-zip": "^0.6.0",
+            "citty": "^0.2.1",
+            "compare-versions": "^6.1.1",
+            "css-tree": "^3.2.1",
+            "debug": "^4.4.0",
+            "esbuild": "^0.25.12",
+            "fontkit": "^2.0.4",
+            "giget": "^3.2.0",
+            "hono": "^4.0.0",
+            "ignore": "^5.3.2",
+            "onnxruntime-node": "1.21.1",
+            "open": "^10.0.0",
+            "postcss": "^8.5.8",
+            "prettier": "^3.8.1",
+            "puppeteer-core": "^25.8.0",
+            "sharp": "^0.35.0"
+          },
+          "bin": {
+            "hyperframes": "bin/hyperframes.mjs",
+            "hyperframes-localize-fonts": "bin/hyperframes-localize-fonts.mjs"
+          },
+          "engines": {
+            "node": ">=22"
+          },
+          "optionalDependencies": {
+            "@google/genai": "^1.50.1"
+          }
+        },
+        "after": {
+          "version": "0.8.41",
+          "resolved": "https://registry.npmjs.org/hyperframes/-/hyperframes-0.8.41.tgz",
+          "integrity": "sha512-hTpD8PiRb3vEoc0gMvtldJuT29xwmPDbEKvZGtpX/OTQDYNt3bfyIYHrKtAMUDpVei41pGl/HVTZYwwFfuePxQ==",
+          "dev": true,
+          "license": "Apache-2.0",
+          "dependencies": {
+            "@hono/node-server": "^2.0.5",
+            "@puppeteer/browsers": "^3.2.1",
+            "adm-zip": "^0.6.0",
+            "citty": "^0.2.1",
+            "compare-versions": "^6.1.1",
+            "css-tree": "^3.2.1",
+            "debug": "^4.4.0",
+            "esbuild": "^0.25.12",
+            "fontkit": "^2.0.4",
+            "giget": "^3.2.0",
+            "hono": "^4.0.0",
+            "ignore": "^5.3.2",
+            "onnxruntime-node": "1.21.1",
+            "open": "^10.0.0",
+            "postcss": "^8.5.8",
+            "prettier": "^3.8.1",
+            "puppeteer-core": "^25.8.0",
+            "sharp": "^0.35.0"
+          },
+          "bin": {
+            "hyperframes": "bin/hyperframes.mjs",
+            "hyperframes-localize-fonts": "bin/hyperframes-localize-fonts.mjs"
+          },
+          "engines": {
+            "node": ">=22"
+          },
+          "optionalDependencies": {
+            "@google/genai": "^1.50.1"
+          }
+        }
+      }
+    },
+    "counts": {
+      "added": 0,
+      "removed": 0,
+      "changed": 7
+    }
+  },
+  "episode": {
+    "added": {},
+    "removed": {},
+    "changed": {
+      "": {
+        "before": {
+          "name": "syntara-hf002-reference-episode",
+          "devDependencies": {
+            "hyperframes": "0.8.34"
+          },
+          "engines": {
+            "node": "22.x",
+            "npm": ">=10.9.0 <11"
+          }
+        },
+        "after": {
+          "name": "syntara-hf002-reference-episode",
+          "devDependencies": {
+            "hyperframes": "0.8.41"
+          },
+          "engines": {
+            "node": "22.x",
+            "npm": ">=10.9.0 <11"
+          }
+        }
+      },
+      "node_modules/hyperframes": {
+        "before": {
+          "version": "0.8.34",
+          "resolved": "https://registry.npmjs.org/hyperframes/-/hyperframes-0.8.34.tgz",
+          "integrity": "sha512-oNXVaThG1KWYOZAlIPT0q4OBG/xcaQB9QDXI1qtrqfu++bpOnSDWUMiTvIPWdXy0TqTvACcOMICWUXG/qHhQ6Q==",
+          "dev": true,
+          "license": "Apache-2.0",
+          "dependencies": {
+            "@hono/node-server": "^2.0.5",
+            "@puppeteer/browsers": "^3.2.1",
+            "adm-zip": "^0.6.0",
+            "citty": "^0.2.1",
+            "compare-versions": "^6.1.1",
+            "css-tree": "^3.2.1",
+            "debug": "^4.4.0",
+            "esbuild": "^0.25.12",
+            "fontkit": "^2.0.4",
+            "giget": "^3.2.0",
+            "hono": "^4.0.0",
+            "ignore": "^5.3.2",
+            "onnxruntime-node": "1.21.1",
+            "open": "^10.0.0",
+            "postcss": "^8.5.8",
+            "prettier": "^3.8.1",
+            "puppeteer-core": "^25.8.0",
+            "sharp": "^0.35.0"
+          },
+          "bin": {
+            "hyperframes": "bin/hyperframes.mjs",
+            "hyperframes-localize-fonts": "bin/hyperframes-localize-fonts.mjs"
+          },
+          "engines": {
+            "node": ">=22"
+          },
+          "optionalDependencies": {
+            "@google/genai": "^1.50.1"
+          }
+        },
+        "after": {
+          "version": "0.8.41",
+          "resolved": "https://registry.npmjs.org/hyperframes/-/hyperframes-0.8.41.tgz",
+          "integrity": "sha512-hTpD8PiRb3vEoc0gMvtldJuT29xwmPDbEKvZGtpX/OTQDYNt3bfyIYHrKtAMUDpVei41pGl/HVTZYwwFfuePxQ==",
+          "dev": true,
+          "license": "Apache-2.0",
+          "dependencies": {
+            "@hono/node-server": "^2.0.5",
+            "@puppeteer/browsers": "^3.2.1",
+            "adm-zip": "^0.6.0",
+            "citty": "^0.2.1",
+            "compare-versions": "^6.1.1",
+            "css-tree": "^3.2.1",
+            "debug": "^4.4.0",
+            "esbuild": "^0.25.12",
+            "fontkit": "^2.0.4",
+            "giget": "^3.2.0",
+            "hono": "^4.0.0",
+            "ignore": "^5.3.2",
+            "onnxruntime-node": "1.21.1",
+            "open": "^10.0.0",
+            "postcss": "^8.5.8",
+            "prettier": "^3.8.1",
+            "puppeteer-core": "^25.8.0",
+            "sharp": "^0.35.0"
+          },
+          "bin": {
+            "hyperframes": "bin/hyperframes.mjs",
+            "hyperframes-localize-fonts": "bin/hyperframes-localize-fonts.mjs"
+          },
+          "engines": {
+            "node": ">=22"
+          },
+          "optionalDependencies": {
+            "@google/genai": "^1.50.1"
+          }
+        }
+      }
+    },
+    "counts": {
+      "added": 0,
+      "removed": 0,
+      "changed": 2
+    }
+  }
+}
