@@ -1,0 +1,88 @@
+name: HyperFrames 0.8.41 lockfile generation
+
+on:
+  push:
+    branches:
+      - scratch/hf-0841-lockgen-20260917
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: scratch/hf-0841-lockgen-20260917
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Use npm 10.9.9
+        run: npm install --global npm@10.9.9
+
+      - name: Generate exact lockfiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf syntara-hf-locks
+          mkdir -p syntara-hf-locks/reference syntara-hf-locks/reference-episode
+
+          cat > syntara-hf-locks/reference/package.json <<'JSON'
+          {
+            "name": "reference",
+            "private": true,
+            "type": "module",
+            "engines": {
+              "node": "22.x",
+              "npm": ">=10.9.0 <11"
+            },
+            "packageManager": "npm@10.9.9",
+            "devDependencies": {
+              "@hyperframes/sdk": "0.8.41",
+              "hyperframes": "0.8.41"
+            }
+          }
+          JSON
+
+          cat > syntara-hf-locks/reference-episode/package.json <<'JSON'
+          {
+            "name": "syntara-hf002-reference-episode",
+            "private": true,
+            "type": "module",
+            "engines": {
+              "node": "22.x",
+              "npm": ">=10.9.0 <11"
+            },
+            "packageManager": "npm@10.9.9",
+            "devDependencies": {
+              "hyperframes": "0.8.41"
+            }
+          }
+          JSON
+
+          (cd syntara-hf-locks/reference && npm install --package-lock-only --ignore-scripts --no-audit --no-fund)
+          (cd syntara-hf-locks/reference-episode && npm install --package-lock-only --ignore-scripts --no-audit --no-fund)
+
+          test "$(node -p "require('./syntara-hf-locks/reference/package-lock.json').packages[''].devDependencies.hyperframes")" = "0.8.41"
+          test "$(node -p "require('./syntara-hf-locks/reference/package-lock.json').packages[''].devDependencies['@hyperframes/sdk']")" = "0.8.41"
+          test "$(node -p "require('./syntara-hf-locks/reference/package-lock.json').packages['node_modules/hyperframes'].version")" = "0.8.41"
+          test "$(node -p "require('./syntara-hf-locks/reference/package-lock.json').packages['node_modules/@hyperframes/sdk'].version")" = "0.8.41"
+          test "$(node -p "require('./syntara-hf-locks/reference-episode/package-lock.json').packages[''].devDependencies.hyperframes")" = "0.8.41"
+          test "$(node -p "require('./syntara-hf-locks/reference-episode/package-lock.json').packages['node_modules/hyperframes'].version")" = "0.8.41"
+
+      - name: Commit generated lockfiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add syntara-hf-locks/reference/package-lock.json syntara-hf-locks/reference-episode/package-lock.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m 'chore: persist exact HyperFrames 0.8.41 lockfiles [skip ci]'
+          git push origin HEAD:scratch/hf-0841-lockgen-20260917
