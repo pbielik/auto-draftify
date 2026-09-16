@@ -1,0 +1,172 @@
+bun test v1.4.2 (744846f84)
+
+::group::packages/producer/src/services/renderOrchestrator.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+error: Cannot find module './generated/runtime-inline' from '/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/index.ts'
+-------------------------------
+
+
+::group::packages/core/src/runtime/init.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+107 |     });
+108 |   }
+109 | }
+110 | 
+111 | describe("initSandboxRuntimeModular", () => {
+112 |   const originalRequestAnimationFrame = window.requestAnimationFrame;
+                                              ^
+ReferenceError: window is not defined
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/init.test.ts:112:41)
+
+::error file=hyperframes/packages/core/src/runtime/init.test.ts,line=112,col=41,title=ReferenceError: window is not defined::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/init.test.ts:112:41)
+-------------------------------
+
+
+# Unhandled error between tests
+-------------------------------
+3824 |  * only from a real derivation. Counting it needs no production test hook, and
+3825 |  * it cannot be satisfied by a derivation that was skipped.
+3826 |  */
+3827 | describe("derived duration floor recomputation", () => {
+3828 |   const DERIVATION_PROBE_SELECTOR = "[data-composition-id][data-start]";
+3829 |   const originalRequestAnimationFrame = window.requestAnimationFrame;
+                                               ^
+ReferenceError: window is not defined
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/init.test.ts:3829:41)
+
+::error file=hyperframes/packages/core/src/runtime/init.test.ts,line=3829,col=41,title=ReferenceError: window is not defined::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/init.test.ts:3829:41)
+-------------------------------
+
+11 |   resetRuntimeDataForTests,
+12 |   setRuntimeData,
+13 | } from "./runtimeData";
+14 | 
+15 | it("schedules WebAudio element gain from author volume without bridge volume", () => {
+16 |   const source = readFileSync("src/runtime/init.ts", "utf8");
+                      ^
+error: ENOENT: no such file or directory, open 'src/runtime/init.ts'
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/init.test.ts:16:18)
+
+::error file=hyperframes/packages/core/src/runtime/init.test.ts,line=16,col=18,title=error: ENOENT%3A no such file or directory%2C open 'src/runtime/init.ts'::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/init.test.ts:16:18)
+(fail) schedules WebAudio element gain from author volume without bridge volume [0.19ms]
+
+::endgroup::
+
+::group::packages/engine/src/services/screenshotService.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+-------------------------------
+
+
+::group::packages/engine/src/services/videoFrameExtractor.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+-------------------------------
+
+
+::group::packages/engine/src/services/extractionCache.test.ts:
+(pass) extractionCache constants > exposes the v4 schema prefix [0.02ms]
+(pass) extractionCache constants > exposes the frame filename prefix shared with the extractor [0.01ms]
+(pass) extractionCache constants > uses a dotfile sentinel so ls-without-A hides it [0.02ms]
+(pass) rehydrateCacheEntry frame identity > fails loudly when a complete cache has a frame-number gap [1.06ms]
+(pass) computeCacheKey > returns the same key for identical inputs [0.62ms]
+(pass) computeCacheKey > produces a 64-char hex SHA-256 digest [0.27ms]
+(pass) computeCacheKey > changes when path changes (moved files re-extract) [0.35ms]
+(pass) computeCacheKey > changes when mediaStart changes [0.25ms]
+(pass) computeCacheKey > changes when duration changes [0.28ms]
+(pass) computeCacheKey > changes when fps changes (different frame count invalidates key) [0.24ms]
+(pass) computeCacheKey > keeps exact rational rates distinct from their JavaScript decimal [0.25ms]
+(pass) computeCacheKey > changes when format changes [0.28ms]
+(pass) computeCacheKey > changes when a source transform is applied [0.25ms]
+(pass) computeCacheKey > keeps undefined transform byte-compatible with omitted transform [0.25ms]
+(pass) computeCacheKey > normalizes non-finite duration so Infinity doesn't produce unstable keys [0.24ms]
+(pass) computeCacheKey > changes when file content changes (mtime+size bump) [4.62ms]
+(pass) computeCacheKey > readKeyStat returns null for a missing source (callers skip the cache) [0.26ms]
+(pass) cacheEntryDirName > prefixes with the schema and truncates to 16 hex chars [0.06ms]
+(pass) lookupCacheEntry / markCacheEntryComplete > does not reuse a complete entry from the v3 numeric-fps namespace [0.54ms]
+(pass) lookupCacheEntry / markCacheEntryComplete > misses on an empty cache root [0.26ms]
+(pass) lookupCacheEntry / markCacheEntryComplete > hits after ensureCacheEntryDir + markCacheEntryComplete [0.56ms]
+(pass) lookupCacheEntry / markCacheEntryComplete > treats a sentineled entry with no frames as a miss [0.52ms]
+(pass) lookupCacheEntry / markCacheEntryComplete > counts frames of any format when deciding a hit [0.49ms]
+(pass) lookupCacheEntry / markCacheEntryComplete > treats an in-progress dir without the sentinel as a miss [0.53ms]
+(pass) lookupCacheEntry / markCacheEntryComplete > places entries under the cache root, not the source parent [0.44ms]
+(pass) lookupCacheEntry / markCacheEntryComplete > uses the same directory for identical inputs across lookups [0.30ms]
+(pass) publishCacheEntry > publishes a partial directory atomically with the complete sentinel inside [0.69ms]
+(pass) publishCacheEntry > serves a complete winner when another writer publishes the same entry first [0.76ms]
+(pass) publishCacheEntry > replaces a stale unsentineled final directory and retries publish once [0.63ms]
+(pass) gcExtractionCache > evicts superseded-generation entries (hfcache-v2-*) under the size cap [1.02ms]
+(pass) gcExtractionCache > evicts oldest complete entries first until under maxBytes while respecting minAge [1.00ms]
+(pass) gcExtractionCache > removes aged partial directories [0.58ms]
+(pass) gcExtractionCache > touchCacheDir renews a partial directory's own mtime so a live writer survives the aged-partial sweep [0.45ms]
+(pass) gcExtractionCache > ignores non-cache-prefix directories under the same root [0.62ms]
+(pass) gcExtractionCache > never throws when the cache root is missing [0.30ms]
+(pass) gcExtractionCache > touchCacheDir renews an entry's LRU clock so a live dependent survives the sweep [0.48ms]
+
+::endgroup::
+
+::group::packages/engine/src/services/captureFailure.test.ts:
+(pass) classifyCaptureFailure > classifies Target closed as transient_browser [0.43ms]
+(pass) classifyCaptureFailure > classifies Runtime.callFunctionOn timed out after 30000ms as protocol_timeout [0.06ms]
+(pass) classifyCaptureFailure > classifies Runtime.evaluate timed out as protocol_timeout [0.03ms]
+(pass) classifyCaptureFailure > classifies Network.enable timed out. Increase the protocolTimeout setting. as protocol_timeout [0.02ms]
+(pass) classifyCaptureFailure > classifies [Parallel] Capture failed: Worker 0: Network.enable timed out as protocol_timeout [0.02ms]
+(pass) classifyCaptureFailure > classifies Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed. as protocol_timeout [0.02ms]
+(pass) classifyCaptureFailure > classifies drawElement worker encode timed out (frame 42) as protocol_timeout [0.03ms]
+(pass) classifyCaptureFailure > classifies Waiting failed: 30000ms exceeded as protocol_timeout [0.02ms]
+(pass) classifyCaptureFailure > classifies JavaScript heap out of memory as memory_exhaustion [0.01ms]
+(pass) classifyCaptureFailure > classifies drawElement self-verify failed as verification [0.01ms]
+(pass) classifyCaptureFailure > classifies Composition has zero duration. Runtime ready: true as authoring [0.19ms]
+(pass) classifyCaptureFailure > classifies Protocol error (Page.captureScreenshot): Unable to capture screenshot as transient_browser [0.04ms]
+(pass) classifyCaptureFailure > classifies [Parallel] Capture failed: Worker 0: Protocol error (Page.captureScreenshot): Unable to capture screenshot as transient_browser [0.04ms]
+(pass) classifyCaptureFailure > classifies Protocol error (Page.captureScreenshot): waiting for debugger timed out as protocol_timeout [0.02ms]
+(pass) classifyCaptureFailure > lets the composed signal authoritatively classify cancellation [0.14ms]
+(pass) classifyCaptureFailure > lets a later cancellation override an already typed transient failure [0.25ms]
+(pass) classifyCaptureFailure > preserves cause and immutable worker diagnostics [0.24ms]
+(pass) classifyCaptureFailure > classifies repeated operation text in linear time [6.68ms]
+(pass) classifyCaptureFailure > marks structural failures fatal but leaves retryable failures non-fatal [0.09ms]
+
+::endgroup::
+
+::group::packages/producer/src/services/render/capturePlan.test.ts:
+(pass) CapturePlan > makes layered capture dominant and enforces its screenshot invariant [0.04ms]
+(pass) CapturePlan > falls back from an unavailable streaming encoder to the same disk route [0.12ms]
+(pass) CapturePlan > makes page-side compositing force screenshot capture [0.05ms]
+(pass) CapturePlan > retries an ordinary verification failure in streaming screenshot mode [0.06ms]
+(pass) CapturePlan > atomically restores the pre-inversion disk route after verification failure [0.07ms]
+(pass) CapturePlan > keeps verification recovery streaming when the disk fallback lacks headroom [0.07ms]
+(pass) CapturePlan > keeps parallel-router verification recovery streaming when the disk fallback lacks headroom [0.08ms]
+(pass) CapturePlan > drawElementVerificationFailure > consults disk headroom for every routing whose disk fallback has an off-disk escape [0.17ms]
+(pass) CapturePlan > drawElementVerificationFailure > skips the disk inspection when headroom cannot change the fallback [0.08ms]
+(pass) CapturePlan > streamingCaptureFailure > never inspects disk headroom for a non-verification failure (memoryExhaustion: %s) [0.05ms]
+(pass) CapturePlan > streamingCaptureFailure > never inspects disk headroom for a non-verification failure (memoryExhaustion: %s)
+(pass) CapturePlan > streamingCaptureFailure > reverts to the preferred disk fallback on a drawElement capture failure [0.06ms]
+(pass) CapturePlan > streamingCaptureFailure > routes a verification failure through the headroom-aware builder [0.07ms]
+(pass) CapturePlan > retries an inversion OOM in single-worker screenshot streaming mode [0.07ms]
+(pass) CapturePlan > retries a parallel-router OOM in single-worker screenshot streaming mode [0.06ms]
+(pass) CapturePlan > forces screenshot on a disk-plan draw_element_verification failure [0.05ms]
+(pass) CapturePlan > forces screenshot on a disk-plan draw_element_capture failure [0.02ms]
+(pass) CapturePlan > rejects a streaming transition from a non-streaming plan [0.08ms]
+
+::endgroup::
+
+::group::packages/producer/src/services/render/audioPadTrim.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+-------------------------------
+
+
+5 tests failed:
+(fail) schedules WebAudio element gain from author volume without bridge volume [0.19ms]
+
+ 73 pass
+ 5 fail
+ 6 errors
+ 118 expect() calls
+Ran 78 tests across 8 files. [293.00ms]

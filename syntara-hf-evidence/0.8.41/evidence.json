@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "kind": "syntara_hyperframes_public_upstream_qualification_evidence",
+  "hyperframes_version": "0.8.41",
+  "hyperframes_tag": "v0.8.41",
+  "hyperframes_commit": "edf6e4b373528501f4f80284d3ce2d0e1e09fbe4",
+  "runner_os": "linux",
+  "node_version": "v22.23.2",
+  "bun_version": "1.4.2",
+  "ffmpeg_version": null,
+  "groups": {
+    "studio": {
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    "render": {
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    "bgm": {
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  },
+  "result": "FAIL"
+}

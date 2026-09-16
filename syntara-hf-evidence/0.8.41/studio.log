@@ -1,0 +1,653 @@
+bun test v1.4.2 (744846f84)
+
+::group::packages/studio-server/src/routes/files.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+error: Cannot find module './generated/runtime-inline' from '/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/index.ts'
+-------------------------------
+
+
+::group::packages/studio-server/src/helpers/mediaCodecMap.test.ts:
+(pass) probeAssetCodec > reports an HEVC asset as browser-hostile with the pinned representative mime [1.03ms]
+(pass) probeAssetCodec > reports an H.264 asset as not browser-hostile [0.33ms]
+(pass) probeAssetCodec > treats VP9 as conditionally hostile so unsupported browsers can request a proxy [0.35ms]
+(pass) probeAssetCodec > reports ProRes as browser-hostile with no representative mime [0.30ms]
+(pass) probeAssetCodec > flags an alpha-bearing pix_fmt (ProRes 4444) with hasAlpha [0.34ms]
+(pass) probeAssetCodec > returns null (never throws) when ffprobe is unresolvable [0.39ms]
+(pass) BROWSER_HOSTILE_CODECS representative mimes > keeps a canPlayType probe for hevc [0.04ms]
+(pass) BROWSER_HOSTILE_CODECS representative mimes > keeps a canPlayType probe for av1
+(pass) BROWSER_HOSTILE_CODECS representative mimes > keeps a canPlayType probe for vp9
+(pass) BROWSER_HOSTILE_CODECS representative mimes > has no representative mime for prores, which is never decodable [0.02ms]
+(pass) shouldPrewarmProxy > pre-warms hevc, which has no cross-platform browser decode [0.04ms]
+(pass) shouldPrewarmProxy > pre-warms prores, which has no cross-platform browser decode
+(pass) shouldPrewarmProxy > does not pre-warm vp9, which every mainstream engine decodes itself [0.02ms]
+(pass) shouldPrewarmProxy > does not pre-warm av1, which every mainstream engine decodes itself
+(pass) shouldPrewarmProxy > does not pre-warm a browser-safe codec [0.03ms]
+(pass) shouldPrewarmProxy > does not treat a codec named after an Object.prototype key as hostile [0.32ms]
+(pass) decideMediaProxyEligibility > allows browser-hostile video with or without alpha [0.06ms]
+(pass) decideMediaProxyEligibility > rejects browser-safe sources even when they carry alpha [0.04ms]
+(pass) decideMediaProxyEligibility > proxies an alpha VP9 source to the Chromium-compatible VP8 variant [0.03ms]
+(pass) proxyVariantFor > uses VP8 for alpha and H.264 otherwise [0.05ms]
+(pass) resolveProxyVariantRequest > infers the alpha-aware variant for an unlisted runtime rescue [0.05ms]
+(pass) scanProjectMediaCodecMap > omits an asset from the map (no throw) when ffprobe is unresolvable [1.67ms]
+(pass) scanProjectMediaCodecMap > keys the map by project-root-relative URL pathnames: decoded, forward-slash, leading-slash [0.78ms]
+(pass) scanProjectMediaCodecMap > rewrites a sub-composition's ../-traversing src via compSrcPath before resolving (rewriteAssetPath) [0.71ms]
+(pass) scanProjectMediaCodecMap > caches by path + mtime + size, invalidating same-mtime re-exports and touched files [0.74ms]
+(pass) scanProjectMediaCodecMap > bounds the long-lived probe cache while retaining the newest assets [47.90ms]
+
+::endgroup::
+
+::group::packages/studio-server/src/helpers/fileVersion.test.ts:
+(pass) file versions and write receipts > produces a strong quoted SHA-256 ETag [0.16ms]
+(pass) file versions and write receipts > attaches one API write identity to every reader of the same watcher echo [0.21ms]
+(pass) file versions and write receipts > stops recognising a write once the receipt TTL has passed [0.10ms]
+(pass) file versions and write receipts > matches the final debounced watcher version instead of receipt insertion order [0.06ms]
+(pass) file versions and write receipts > labels a repeat of earlier bytes with the newest token, not the spent one [0.08ms]
+
+::endgroup::
+
+::group::packages/core/src/runtime/webAudioRoute.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+4 |   isRouteSelectionSettled,
+5 |   nativeUnexpressibleProcessing,
+6 |   reportWebAudioMediaRoute,
+7 | } from "./webAudioRoute";
+8 | 
+9 | const SAME_ORIGIN = window.location.origin;
+                        ^
+ReferenceError: window is not defined
+      at /home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/webAudioRoute.test.ts:9:21
+
+::error file=hyperframes/packages/core/src/runtime/webAudioRoute.test.ts,line=9,col=21,title=ReferenceError: window is not defined::%0A      at /home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/webAudioRoute.test.ts:9:21
+-------------------------------
+
+
+::group::packages/core/src/runtime/pausedTransportInvariant.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+ 9 | /**
+10 |  * One invariant: while the transport clock is paused, nothing in the preview may
+11 |  * be running — not a sibling composition timeline, not a media element.
+12 |  */
+13 | 
+14 | const originalRequestAnimationFrame = window.requestAnimationFrame;
+                                           ^
+ReferenceError: window is not defined
+      at /home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/pausedTransportInvariant.test.ts:14:39
+
+::error file=hyperframes/packages/core/src/runtime/pausedTransportInvariant.test.ts,line=14,col=39,title=ReferenceError: window is not defined::%0A      at /home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/core/src/runtime/pausedTransportInvariant.test.ts:14:39
+-------------------------------
+
+
+::group::packages/studio/src/hooks/externalFileChangeOwnership.test.ts:
+(pass) external file-change subscription ownership > has one subscriber instead of independent Preview and SDK listeners [0.21ms]
+(pass) external file-change subscription ownership > selects the SSE channel for production and hands it the shared handler [0.10ms]
+37 |       addEventListener(type: string, listener: (event: unknown) => void) {
+38 |         listeners.set(type, listener);
+39 |       }
+40 |       close = close;
+41 |     }
+42 |     vi.stubGlobal("EventSource", FakeEventSource);
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("EventSource", FakeEventSource)', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/externalFileChangeOwnership.test.ts:42:8)
+
+::error file=hyperframes/packages/studio/src/hooks/externalFileChangeOwnership.test.ts,line=42,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("EventSource"%2C FakeEventSource)'%2C 'vi.stubGlobal' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/externalFileChangeOwnership.test.ts:42:8)
+(fail) external file-change subscription ownership > delivers the raw file-change event from EventSource to the handler and closes on cleanup [0.23ms]
+
+::endgroup::
+
+::group::packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > drains before reloading Preview and SDK exactly once [0.34ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > refreshes thumbnails once but suppresses Preview reload for an exact Studio write [0.19ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > accepts a matching content echo without a write token and suppresses every reload [0.15ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > does not suppress a racing external write by path alone [0.14ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > blocks both reloads and retains a complete conflict [0.14ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > serializes drains and processes stashed events [0.13ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > restores a durable unresolved conflict after remount [0.13ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > retains the final local candidate when a drain fails [0.13ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > restores and overwrites from a durable failed draft [0.15ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > completes a reload after a burst of rapid external writes [0.14ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > SSE-shaped deliveries > suppresses every reload for Studio's own write [0.12ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > SSE-shaped deliveries > reloads once when one watcher event reaches two subscribers [0.13ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > SSE-shaped deliveries > still reloads for a genuinely external write [0.12ms]
+46 | describe("external file change coordinator", () => {
+47 |   beforeEach(() => {
+48 |     handler = null;
+49 |     resetStudioWriteTokens();
+50 |     resetSelfWriteRegistry();
+51 |     vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+            ^
+TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__", {
+      on: (_event, next) => {
+        handler = next;
+      },
+      off: () => {
+        handler = null;
+      }
+    })', 'vi.stubGlobal' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=51,col=8,title=TypeError: vi.stubGlobal is not a function. (In 'vi.stubGlobal("__HF_STUDIO_HOT_TEST_ADAPTER__"%2C {::        handler = next;%0A      },%0A      off: () => {%0A        handler = null;%0A      }%0A    })', 'vi.stubGlobal' is undefined)%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:51:8)
+58 |     });
+59 |   });
+60 | 
+61 |   afterEach(async () => {
+62 |     while (roots.length > 0) await act(async () => roots.pop()?.unmount());
+63 |     vi.unstubAllGlobals();
+            ^
+TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()', 'vi.unstubAllGlobals' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+
+::error file=hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx,line=63,col=8,title=TypeError: vi.unstubAllGlobals is not a function. (In 'vi.unstubAllGlobals()'%2C 'vi.unstubAllGlobals' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/hooks/useExternalFileChangeCoordinator.test.tsx:63:8)
+(fail) external file change coordinator > SSE-shaped deliveries > drops an unparseable delivery instead of throwing [0.12ms]
+
+::endgroup::
+
+::group::packages/cli/src/whisper/normalize.test.ts:
+(pass) detectFormat > detects SRT by extension [0.35ms]
+(pass) detectFormat > detects VTT by extension [0.21ms]
+(pass) detectFormat > detects whisper-cpp JSON [0.31ms]
+(pass) detectFormat > detects OpenAI JSON [0.23ms]
+(pass) detectFormat > detects normalized word array [0.22ms]
+(pass) loadTranscript > parses whisper-cpp JSON with punctuation merging [0.87ms]
+(pass) loadTranscript > filters whisper-cpp non-speech tokens [0.27ms]
+(pass) loadTranscript > parses OpenAI Whisper API response [0.38ms]
+(pass) loadTranscript > parses SRT files [0.51ms]
+(pass) loadTranscript > parses VTT files [0.52ms]
+(pass) loadTranscript > parses VTT with short timestamps (MM:SS.mmm) [0.25ms]
+(pass) loadTranscript > strips HTML tags from SRT/VTT [0.23ms]
+(pass) loadTranscript > assigns w{index} ids to normalized word arrays [0.38ms]
+(pass) loadTranscript > preserves existing ids and repairs empty-string ids from legacy files [0.27ms]
+(pass) caption formatting > round-trips SRT cues through normalized words [0.84ms]
+(pass) caption formatting > round-trips VTT cues through normalized words [0.55ms]
+(pass) caption formatting > groups word-level transcript entries into readable cues [0.29ms]
+(pass) caption formatting > joins CJK word-level tokens without inserting spaces [0.16ms]
+(pass) caption formatting > keeps phrase-level CJK entries as separate cues [0.06ms]
+(pass) caption formatting > keeps phrase-level Thai entries as separate cues [0.03ms]
+(pass) caption formatting > treats entries at the length threshold as phrases [0.03ms]
+(pass) caption formatting > still groups word-level CJK tokens into cues [0.04ms]
+(pass) caption formatting > preserves single-word cue boundaries when preGrouped [0.03ms]
+(pass) whisper-cpp contraction merging > merges didn + 't into didn't [0.29ms]
+(pass) whisper-cpp contraction merging > merges I + 'm into I'm [0.35ms]
+(pass) whisper-cpp contraction merging > merges could + 've into could've [0.26ms]
+(pass) whisper-cpp fragment merging > merges single capital + lowercase: C + aught -> Caught [0.29ms]
+(pass) whisper-cpp fragment merging > merges consonant + in': shin + in' -> shinin' [0.30ms]
+(pass) whisper-cpp zero-duration interpolation > interpolates a cluster of zero-duration words [0.34ms]
+(pass) whisper-cpp zero-duration interpolation > handles isolated zero-duration word [0.30ms]
+(pass) patchCaptionHtml > replaces const script = [] in HTML files [0.59ms]
+(pass) patchCaptionHtml > replaces const TRANSCRIPT = [] variant [0.30ms]
+(pass) patchCaptionHtml > does not modify HTML files without matching script patterns [0.33ms]
+(pass) patchCaptionHtml > skips empty word arrays [0.22ms]
+(pass) detectSpeechOnset > detects onset when silence transitions to loud [11.14ms]
+(pass) detectSpeechOnset > returns null for consistent energy throughout [3.96ms]
+(pass) detectSpeechOnset > returns null for very short audio [1.55ms]
+(pass) detectSpeechOnset > returns null when onset is too early (< 3s) [4.22ms]
+(pass) stripBeforeOnset > removes words before onset time [0.09ms]
+(pass) stripBeforeOnset > keeps words within 0.5s tolerance of onset [0.03ms]
+(pass) stripBeforeOnset > keeps everything when onset is 0 [0.02ms]
+(pass) stripBeforeOnset > returns empty array when all words are before onset [0.02ms]
+
+::endgroup::
+
+::group::packages/studio/src/player/lib/thumbnailPolicy.test.ts:
+(pass) thumbnail runtime policy > defaults missing preferences adaptively after activation [0.04ms]
+(pass) thumbnail runtime policy > forces the safe renderer without overwriting user intent [0.05ms]
+(pass) thumbnail runtime policy > guards the import.meta.env read so it evaluates outside Vite [0.10ms]
+
+::endgroup::
+
+::group::packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:
+1 | import { readFileSync } from "node:fs";
+2 | import { afterEach, describe, expect, it, vi } from "vitest";
+3 | 
+4 | afterEach(() => {
+5 |   vi.unstubAllEnvs();
+         ^
+TypeError: vi.unstubAllEnvs is not a function. (In 'vi.unstubAllEnvs()', 'vi.unstubAllEnvs' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:5:6)
+
+::error file=hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts,line=5,col=6,title=TypeError: vi.unstubAllEnvs is not a function. (In 'vi.unstubAllEnvs()'%2C 'vi.unstubAllEnvs' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:5:6)
+(fail) timeline row virtualization flag > enables virtualization by default [2.04ms]
+13 | 
+14 |     expect(STUDIO_TIMELINE_ROW_VIRTUALIZATION_ENABLED).toBe(true);
+15 |   });
+16 | 
+17 |   it("keeps an explicit rollback path", async () => {
+18 |     vi.stubEnv("VITE_STUDIO_TIMELINE_ROW_VIRTUALIZATION_ENABLED", "0");
+            ^
+TypeError: vi.stubEnv is not a function. (In 'vi.stubEnv("VITE_STUDIO_TIMELINE_ROW_VIRTUALIZATION_ENABLED", "0")', 'vi.stubEnv' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:18:8)
+
+::error file=hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts,line=18,col=8,title=TypeError: vi.stubEnv is not a function. (In 'vi.stubEnv("VITE_STUDIO_TIMELINE_ROW_VIRTUALIZATION_ENABLED"%2C "0")'%2C 'vi.stubEnv' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:18:8)
+1 | import { readFileSync } from "node:fs";
+2 | import { afterEach, describe, expect, it, vi } from "vitest";
+3 | 
+4 | afterEach(() => {
+5 |   vi.unstubAllEnvs();
+         ^
+TypeError: vi.unstubAllEnvs is not a function. (In 'vi.unstubAllEnvs()', 'vi.unstubAllEnvs' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:5:6)
+
+::error file=hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts,line=5,col=6,title=TypeError: vi.unstubAllEnvs is not a function. (In 'vi.unstubAllEnvs()'%2C 'vi.unstubAllEnvs' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:5:6)
+(fail) timeline row virtualization flag > keeps an explicit rollback path [0.23ms]
+1 | import { readFileSync } from "node:fs";
+2 | import { afterEach, describe, expect, it, vi } from "vitest";
+3 | 
+4 | afterEach(() => {
+5 |   vi.unstubAllEnvs();
+         ^
+TypeError: vi.unstubAllEnvs is not a function. (In 'vi.unstubAllEnvs()', 'vi.unstubAllEnvs' is undefined)
+      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:5:6)
+
+::error file=hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts,line=5,col=6,title=TypeError: vi.unstubAllEnvs is not a function. (In 'vi.unstubAllEnvs()'%2C 'vi.unstubAllEnvs' is undefined)::%0A      at <anonymous> (/home/runner/work/auto-draftify/auto-draftify/hyperframes/packages/studio/src/player/components/timelineRowVirtualizationFlag.test.ts:5:6)
+(fail) timeline row virtualization flag > guards the import.meta.env read so it evaluates outside Vite [0.14ms]
+
+::endgroup::
+
+21 tests failed:
+(fail) external file-change subscription ownership > delivers the raw file-change event from EventSource to the handler and closes on cleanup [0.23ms]
+(fail) external file change coordinator > drains before reloading Preview and SDK exactly once [0.34ms]
+(fail) external file change coordinator > refreshes thumbnails once but suppresses Preview reload for an exact Studio write [0.19ms]
+(fail) external file change coordinator > accepts a matching content echo without a write token and suppresses every reload [0.15ms]
+(fail) external file change coordinator > does not suppress a racing external write by path alone [0.14ms]
+(fail) external file change coordinator > blocks both reloads and retains a complete conflict [0.14ms]
+(fail) external file change coordinator > serializes drains and processes stashed events [0.13ms]
+(fail) external file change coordinator > restores a durable unresolved conflict after remount [0.13ms]
+(fail) external file change coordinator > retains the final local candidate when a drain fails [0.13ms]
+(fail) external file change coordinator > restores and overwrites from a durable failed draft [0.15ms]
+(fail) external file change coordinator > completes a reload after a burst of rapid external writes [0.14ms]
+(fail) external file change coordinator > SSE-shaped deliveries > suppresses every reload for Studio's own write [0.12ms]
+(fail) external file change coordinator > SSE-shaped deliveries > reloads once when one watcher event reaches two subscribers [0.13ms]
+(fail) external file change coordinator > SSE-shaped deliveries > still reloads for a genuinely external write [0.12ms]
+(fail) external file change coordinator > SSE-shaped deliveries > drops an unparseable delivery instead of throwing [0.12ms]
+(fail) timeline row virtualization flag > enables virtualization by default [2.04ms]
+(fail) timeline row virtualization flag > keeps an explicit rollback path [0.23ms]
+(fail) timeline row virtualization flag > guards the import.meta.env read so it evaluates outside Vite [0.14ms]
+
+ 78 pass
+ 21 fail
+ 3 errors
+ 139 expect() calls
+Ran 99 tests across 10 files. [397.00ms]
