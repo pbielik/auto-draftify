@@ -1,0 +1,73 @@
+name: HyperFrames 0.8.34 to 0.8.41 lock diff
+
+on:
+  push:
+    branches:
+      - scratch/hf-0841-lockgen-20260917
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: scratch/hf-0841-lockgen-20260917
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global npm@10.9.9
+      - name: Generate comparable old/new locks and diff package records
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf lock-compare
+          mkdir -p lock-compare/old-reference lock-compare/new-reference lock-compare/old-episode lock-compare/new-episode
+          cat > /tmp/make.js <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const specs = [
+            ['old-reference','reference', {'@hyperframes/sdk':'0.8.34','hyperframes':'0.8.34'}],
+            ['new-reference','reference', {'@hyperframes/sdk':'0.8.41','hyperframes':'0.8.41'}],
+            ['old-episode','syntara-hf002-reference-episode', {'hyperframes':'0.8.34'}],
+            ['new-episode','syntara-hf002-reference-episode', {'hyperframes':'0.8.41'}],
+          ];
+          for (const [dir,name,deps] of specs) {
+            fs.writeFileSync(path.join('lock-compare',dir,'package.json'), JSON.stringify({name,private:true,type:'module',engines:{node:'22.x',npm:'>=10.9.0 <11'},packageManager:'npm@10.9.9',devDependencies:deps}, null, 2)+'\n');
+          }
+          NODE
+          node /tmp/make.js
+          for d in old-reference new-reference old-episode new-episode; do
+            (cd "lock-compare/$d" && npm install --package-lock-only --ignore-scripts --no-audit --no-fund >/dev/null)
+          done
+          node <<'NODE'
+          const fs=require('node:fs');
+          function load(p){return JSON.parse(fs.readFileSync(p,'utf8'));}
+          function diff(oldp,newp){
+            const a=load(oldp).packages||{}, b=load(newp).packages||{};
+            const keys=[...new Set([...Object.keys(a),...Object.keys(b)])].sort();
+            const added={}, removed={}, changed={};
+            for(const k of keys){
+              if(!(k in a)) added[k]=b[k];
+              else if(!(k in b)) removed[k]=a[k];
+              else if(JSON.stringify(a[k])!==JSON.stringify(b[k])) changed[k]={before:a[k],after:b[k]};
+            }
+            return {added,removed,changed,counts:{added:Object.keys(added).length,removed:Object.keys(removed).length,changed:Object.keys(changed).length}};
+          }
+          const out={schema_version:'1.0', npm_version:require('child_process').execSync('npm --version',{encoding:'utf8'}).trim(), reference:diff('lock-compare/old-reference/package-lock.json','lock-compare/new-reference/package-lock.json'), episode:diff('lock-compare/old-episode/package-lock.json','lock-compare/new-episode/package-lock.json')};
+          fs.writeFileSync('syntara-hf-locks/lock-diff-0.8.34-to-0.8.41.json',JSON.stringify(out,null,2)+'\n');
+          console.log(JSON.stringify({reference:out.reference.counts,episode:out.episode.counts},null,2));
+          NODE
+      - name: Commit diff
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add syntara-hf-locks/lock-diff-0.8.34-to-0.8.41.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: record HyperFrames 0.8.34 to 0.8.41 lock delta [skip ci]'
+          git push origin HEAD:scratch/hf-0841-lockgen-20260917
